@@ -1,7 +1,9 @@
 import axios from 'axios';
 
 // URL base del backend Spring Boot
-const API_BASE_URL = 'http://localhost:8080/api';
+// En desarrollo: http://localhost:8080/api
+// En producción: usar variable de entorno VITE_API_URL
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080/api';
 
 // Crear instancia de axios con configuración base
 const apiClient = axios.create({
