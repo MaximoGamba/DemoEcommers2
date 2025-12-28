@@ -1,0 +1,25 @@
+# Render Blueprint - Configuración para despliegue en Render
+# Este archivo es opcional, Render puede detectar el Dockerfile automáticamente
+# Si prefieres usar este archivo, descomenta y ajusta según tus necesidades
+
+services:
+  - type: web
+    name: techstore-backend
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    envVars:
+      - key: PORT
+        value: 8080
+      - key: JAVA_OPTS
+        value: -Xmx512m -Xms256m
+      - key: SPRING_PROFILES_ACTIVE
+        value: production
+    # Health check path (si tienes actuator configurado)
+    # healthCheckPath: /actuator/health
+    # Plan gratuito de Render
+    plan: free
+    # Auto-deploy desde main branch
+    autoDeploy: true
+    branch: main
+
